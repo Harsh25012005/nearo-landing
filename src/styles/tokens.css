@@ -1,0 +1,41 @@
+/* Every colour and size from the Figma page "Landing page". */
+:root {
+  --font: 'Urbanist Variable', system-ui, sans-serif;
+
+  --bg: #f0f1f3;
+  --ink: #17181b;
+  --muted: #5a5f66;
+  --blue: #1656c4;
+  --peach: #ffa45f;
+  --line: #b4b9c0;
+  --line-soft: #e2e4e8;
+  --glass: rgb(255 255 255 / 0.6);
+  --glass-shadow: 0 16px 36px rgb(18 23 51 / 0.09), inset 1.5px 1.5px 0 rgb(255 255 255 / 0.95), inset -1px -1px 0 rgb(255 255 255 / 0.6);
+
+  --pale-window: linear-gradient(#d1e0f7, #f2f0db);
+  --blue-window: linear-gradient(195deg, #2c73e2 12%, #1656c4 87%);
+  --sunset: linear-gradient(155deg, #ffa45f 11.4%, #f468b8 53%, #ff7657 87%);
+
+  --side: 80px;
+  --space: 110px;
+  --panel: 48px;
+  --window: 56px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (max-width: 1240px) {
+  :root {
+    --side: 40px;
+    --space: 96px;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    /* Text starts at 20px. Panels and windows are 4px wider on each side. */
+    --side: 20px;
+    --space: 88px;
+    --window: 40px;
+    --blue-window: linear-gradient(216deg, #2c73e2 12%, #1656c4 87%);
+    --sunset: linear-gradient(151deg, #ffa45f 11.4%, #f468b8 53%, #ff7657 87%);
+  }
+}

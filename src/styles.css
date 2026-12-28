@@ -1,0 +1,332 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 18px/28px var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+button {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+ul,
+ol,
+dl {
+  list-style: none;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--peach);
+  color: var(--ink);
+}
+
+/* Text. Headings are light, and the part that matters is a <strong>. */
+strong {
+  font-weight: 600;
+}
+.t-hero {
+  font-size: 76px;
+  line-height: 80px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+.t-title {
+  font-size: 52px;
+  line-height: 58px;
+  font-weight: 300;
+  letter-spacing: -0.025em;
+}
+.t-big {
+  font-size: 40px;
+  line-height: 50px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.t-number {
+  font-size: 44px;
+  line-height: 50px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+.t-sub {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+}
+.t-label {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+.t-small {
+  font-size: 14px;
+  line-height: 20px;
+}
+.muted {
+  color: var(--muted);
+}
+@media (max-width: 1240px) {
+  .t-hero {
+    font-size: 64px;
+    line-height: 68px;
+  }
+  .t-title {
+    font-size: 46px;
+    line-height: 52px;
+  }
+  .t-big {
+    font-size: 34px;
+    line-height: 43px;
+  }
+}
+@media (max-width: 767px) {
+  body {
+    font-size: 16px;
+    line-height: 25px;
+  }
+  .t-hero {
+    font-size: 46px;
+    line-height: 50px;
+  }
+  .t-title {
+    /* Small enough for the longest line to stay on one row */
+    font-size: min(34px, 9.2vw);
+    line-height: 40px;
+  }
+  .t-big {
+    font-size: 26px;
+    line-height: 34px;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Layout */
+.section {
+  padding: var(--space) var(--side);
+}
+.inner {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+/* Text on one side, a picture panel on the other */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 80px;
+  align-items: center;
+}
+.text {
+  display: grid;
+  gap: 16px;
+}
+.text > p {
+  max-width: 440px;
+}
+.panel {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+  border-radius: var(--panel);
+  background: var(--sunset);
+}
+.facts {
+  display: flex;
+  gap: 24px 56px;
+}
+.facts > * {
+  display: grid;
+  gap: 2px;
+}
+.to-phone {
+  display: none;
+}
+@media (max-width: 1240px) {
+  .split {
+    gap: 48px;
+  }
+}
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+@media (max-width: 767px) {
+  .section {
+    padding-bottom: 0;
+  }
+  .split {
+    gap: 28px;
+  }
+  .text {
+    gap: 12px;
+  }
+  .text > p {
+    max-width: 340px;
+  }
+  .panel {
+    width: auto;
+    height: 420px;
+    margin-inline: -4px;
+  }
+  .facts {
+    gap: 24px 40px;
+  }
+  .facts .t-number {
+    font-size: 34px;
+    line-height: 40px;
+    letter-spacing: -0.025em;
+  }
+  .facts .muted {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .to-phone {
+    display: revert;
+  }
+  .from-tablet {
+    display: none;
+  }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 17px 28px;
+  border-radius: 999px;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgb(18 23 51 / 0.08);
+  transition:
+    transform 0.35s var(--ease),
+    background-color 0.25s ease,
+    box-shadow 0.35s var(--ease);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn.main {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: none;
+}
+.btn.clear {
+  background: rgb(255 255 255 / 0.26);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6);
+}
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgb(18 23 51 / 0.14);
+  }
+  .btn.clear:hover {
+    background-color: rgb(255 255 255 / 0.36);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.8);
+  }
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 767px) {
+  .actions {
+    gap: 8px;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Motion. Parts wait hidden only when scripts run (html.js). */
+.js [nrReveal]:not(.in) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+[nrReveal] {
+  transition:
+    opacity 0.8s var(--ease) var(--wait, 0ms),
+    transform 0.8s var(--ease) var(--wait, 0ms);
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.enter {
+  animation: enter 0.9s var(--ease) both var(--wait, 0ms);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js [nrReveal]:not(.in) {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* The two buttons stay side by side on the smallest phones */
+@media (max-width: 359px) {
+  .actions .btn {
+    padding-inline: 20px;
+  }
+}

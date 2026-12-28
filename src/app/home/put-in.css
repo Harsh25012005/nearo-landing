@@ -1,0 +1,161 @@
+.split {
+  grid-template-rows: 1fr auto auto 1fr;
+  row-gap: 0;
+}
+.text {
+  grid-area: 2 / 1;
+}
+.text > p {
+  max-width: 400px;
+}
+.dates {
+  grid-area: 3 / 1;
+  padding-top: 40px;
+}
+.panel {
+  grid-area: 1 / 2 / -1;
+}
+button {
+  position: relative;
+  justify-items: start;
+  text-align: left;
+}
+/* A line under the chosen date */
+button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -10px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.45s var(--ease);
+}
+button[aria-pressed='true']::after {
+  transform: none;
+}
+@media (hover: hover) {
+  button:hover .muted {
+    color: var(--ink);
+  }
+}
+.sheet {
+  --pitch: 42.26px;
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  width: min(360px, calc(100% - 84px));
+  height: 386px;
+  padding: 24px 28px;
+  border-radius: 36px;
+  background: rgb(255 255 255 / 0.45);
+  translate: -50% 0;
+  cursor: pointer;
+  /* Only the top of the sheet behind can be seen */
+  clip-path: inset(0 0 calc(100% - 134px) round 36px 36px 0 0);
+  transition:
+    top 0.6s var(--ease),
+    width 0.6s var(--ease),
+    clip-path 0.6s var(--ease),
+    background-color 0.4s ease;
+}
+.sheet.front {
+  z-index: 1;
+  top: 144px;
+  width: min(400px, calc(100% - 48px));
+  background: rgb(255 255 255 / 0.92);
+  clip-path: inset(0 0 0 round 36px);
+  cursor: default;
+}
+.sheet p {
+  display: flex;
+  justify-content: space-between;
+}
+.month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: 27px;
+  grid-auto-rows: var(--pitch);
+  place-items: center;
+  margin-top: 20px;
+  row-gap: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.month .muted {
+  align-self: start;
+}
+.front .month {
+  opacity: 1;
+  transition-delay: 0.15s;
+}
+.ready {
+  position: relative;
+  z-index: 0;
+  color: #fff;
+}
+.ready::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 50% auto auto 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  translate: -50% -50%;
+}
+.front .ready::before {
+  animation: pop 0.6s var(--ease) both 0.25s;
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+@media (max-width: 900px) {
+  .split {
+    grid-template-rows: none;
+    gap: 40px;
+  }
+  .text,
+  .panel,
+  .dates {
+    grid-area: auto;
+  }
+  .dates {
+    order: 1;
+    padding-top: 0;
+  }
+}
+@media (max-width: 767px) {
+  .text > p {
+    max-width: 340px;
+  }
+  .split {
+    gap: 28px;
+  }
+  .panel {
+    height: 440px;
+    border-radius: 40px;
+  }
+  .sheet {
+    --pitch: 31.2px;
+    top: 29px;
+    width: calc(100% - 84px);
+    height: 316px;
+    clip-path: inset(0 0 calc(100% - 126px) round 36px 36px 0 0);
+  }
+  .sheet.front {
+    top: 95px;
+    width: calc(100% - 48px);
+  }
+  .month {
+    grid-template-rows: 32px;
+  }
+  .ready::before {
+    width: 33px;
+    height: 33px;
+  }
+}
